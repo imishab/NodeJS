@@ -2,22 +2,17 @@ import express from "express";
 import { 
   getMovies, 
   searchMovies, 
-  getUpcomingMovies, 
-  getNowPlayingMovies, 
-  getPopularMovies, 
-  getTopRatedMovies 
+  getSeries,
+  getEpisodes,
+  getMovieById
 } from "../controllers/movieController.js";
 
 const router = express.Router();
 
-// Movie category endpoints
-router.get("/upcoming", getUpcomingMovies);
-router.get("/now-playing", getNowPlayingMovies);
-router.get("/popular", getPopularMovies);
-router.get("/top-rated", getTopRatedMovies);
-
-// Legacy endpoints (keeping for backward compatibility)
-router.get("/get-movie", getMovies);
-router.get("/search-movie", searchMovies);
+router.get("/movies", getMovies);          
+router.get("/series", getSeries);           
+router.get("/episodes", getEpisodes);       
+router.get("/search", searchMovies);        
+router.get("/:id", getMovieById);      
 
 export default router;
